@@ -1,13 +1,11 @@
 package org.example.ui;
 
-//Scene
-//Layout
-//SimulationView
-
 import javafx.scene.Scene;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.example.render.SceneRenderer;
+
+import static org.example.util.Size.MAIN_WINDOW_HEIGHT;
+import static org.example.util.Size.MAIN_WINDOW_WIDTH;
 
 /// Main window
 public class MainWindow {
@@ -30,21 +28,19 @@ public class MainWindow {
     private void createComponents() {
         view = new SimulationView();
         sceneRenderer = new SceneRenderer(view.getCanvas());
-        sceneRenderer.render();
+        view.setOnCanvasResize(sceneRenderer::render);
     }
 
     private void configureScene() {
-        StackPane root = new StackPane(view.getCanvas());
-        Scene scene = new Scene(root, 1000, 700);
-
+        Scene scene = new Scene(view, MAIN_WINDOW_WIDTH, MAIN_WINDOW_HEIGHT);
         stage.setScene(scene);
     }
 
 
     private void configureStage() {
         stage.setTitle("Smart traffic");
-        stage.setWidth(1000);
-        stage.setHeight(700);
+        stage.setWidth(MAIN_WINDOW_WIDTH);
+        stage.setHeight(MAIN_WINDOW_HEIGHT);
         stage.setResizable(true);
     }
 

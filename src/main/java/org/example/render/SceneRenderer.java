@@ -2,20 +2,31 @@ package org.example.render;
 
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
+//SceneRenderer respond for render
 public class SceneRenderer {
 
-    private final GraphicsContext gc;
+    private final BackgroundRenderer backgroundRenderer;
+    private final RoadRenderer roadRenderer;
+    private final Viewport viewport;
+    private final Canvas canvas;
 
     public SceneRenderer(Canvas canvas) {
-        this.gc = canvas.getGraphicsContext2D();
+        this.canvas = canvas;
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        this.viewport = new Viewport(canvas.getWidth(), canvas.getHeight());
+        this.roadRenderer = new RoadRenderer(gc, viewport);
+        this.backgroundRenderer = new BackgroundRenderer(gc);
+
     }
 
     public void render() {
-        gc.setFill(Color.GRAY);
-        gc.fillRect(100, 100, 100, 100);
-        gc.setFill(Color.RED);
-        gc.fillRect(300, 300 , 100, 100);
+        System.out.println("Scale: " + viewport.getScale());
+        System.out.println("Offset X: " + viewport.getOffsetX());
+        System.out.println("Offset Y: " + viewport.getOffsetY());
+        System.out.println("Canvas: " + canvas.getWidth() + " x " + canvas.getHeight());
+        viewport.updateCanvasSize(canvas.getWidth(), canvas.getHeight());
+        backgroundRenderer.render();
+        roadRenderer.render();
     }
 }
