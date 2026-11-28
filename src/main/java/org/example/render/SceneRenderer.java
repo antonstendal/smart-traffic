@@ -8,6 +8,7 @@ public class SceneRenderer {
 
     private final BackgroundRenderer backgroundRenderer;
     private final RoadRenderer roadRenderer;
+    private final RoadMarkingRenderer roadMarkingRenderer;
     private final Viewport viewport;
     private final Canvas canvas;
 
@@ -17,7 +18,7 @@ public class SceneRenderer {
         this.viewport = new Viewport(canvas.getWidth(), canvas.getHeight());
         this.roadRenderer = new RoadRenderer(gc, viewport);
         this.backgroundRenderer = new BackgroundRenderer(gc);
-
+        this.roadMarkingRenderer = new RoadMarkingRenderer(gc, viewport);
     }
 
     public void render() {
@@ -28,5 +29,6 @@ public class SceneRenderer {
         viewport.updateCanvasSize(canvas.getWidth(), canvas.getHeight());
         backgroundRenderer.render();
         roadRenderer.render();
+        roadMarkingRenderer.render();
     }
 }
