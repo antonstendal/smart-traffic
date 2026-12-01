@@ -1,7 +1,8 @@
-package org.example.render;
+package org.example.render.junction;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import org.example.render.Viewport;
 import org.example.util.RG;
 
 public class RoadRenderer {

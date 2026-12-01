@@ -1,6 +1,7 @@
-package org.example.render;
+package org.example.render.junction;
 
 import javafx.scene.canvas.GraphicsContext;
+import org.example.render.Viewport;
 
 public class CrosswalkRenderer {
     private final GraphicsContext gc;

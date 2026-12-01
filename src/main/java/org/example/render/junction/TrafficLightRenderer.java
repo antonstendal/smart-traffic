@@ -1,4 +1,4 @@
-package org.example.render;
+package org.example.render.junction;
 
 public class TrafficLightRenderer {
 }
